@@ -4,7 +4,7 @@ import { query } from "./db";
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const { rows } = await query("SELECT id, judul FROM catatan ORDER BY id DESC LIMIT 100");
+  const rows = await query("SELECT id, judul FROM catatan ORDER BY id DESC LIMIT 100");
   return (
     <main>
       <h1>Uji CRUD Next.js</h1>

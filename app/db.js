@@ -1,16 +1,17 @@
-import { Pool } from "pg";
+import mysql from "mysql2/promise";
 
 let pool;
 let ready;
 
 export async function query(sql, values) {
-  pool ??= new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+  pool ??= mysql.createPool({ uri: process.env.DATABASE_URL, connectionLimit: 5 });
   ready ??= pool
-    .query("CREATE TABLE IF NOT EXISTS catatan (id serial PRIMARY KEY, judul text NOT NULL, dibuat timestamptz NOT NULL DEFAULT now())")
+    .query("CREATE TABLE IF NOT EXISTS catatan (id int AUTO_INCREMENT PRIMARY KEY, judul varchar(200) NOT NULL, dibuat timestamp NOT NULL DEFAULT current_timestamp())")
     .catch((error) => {
       ready = undefined;
       throw error;
     });
   await ready;
-  return pool.query(sql, values);
+  const [rows] = await pool.query(sql, values);
+  return rows;
 }
