@@ -7,7 +7,7 @@ export default async function Page() {
   const rows = await query("SELECT id, judul FROM catatan ORDER BY id DESC LIMIT 100");
   return (
     <main>
-      <h1>Uji CRUD Next.js versi 2</h1>
+      <h1>Uji CRUD Next.js versi 3</h1>
       <form action={add}>
         <input name="judul" placeholder="Catatan baru" required maxLength={200} />
         <button>Tambah</button>
