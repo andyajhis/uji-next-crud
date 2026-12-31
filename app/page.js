@@ -6,7 +6,6 @@ import { db } from "./db";
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  throw new Error("sengaja rusak untuk uji");
   const user = await currentUser();
   if (!user) redirect("/masuk");
   const rows = await db.catatan.findMany({ where: { pemilikId: user.id }, orderBy: { id: "desc" }, take: 100 });
