@@ -11,7 +11,7 @@ export default async function Page() {
   const rows = await db.catatan.findMany({ where: { pemilikId: user.id }, orderBy: { id: "desc" }, take: 100 });
   return (
     <main>
-      <h1>Uji Next.js Prisma versi 1</h1>
+      <h1>Uji Next.js Prisma versi 2</h1>
       <p>Masuk sebagai {user.email} · <a href="/api/auth/signout">Keluar</a></p>
       <form action={add}>
         <input name="judul" placeholder="Catatan baru" required maxLength={190} />
