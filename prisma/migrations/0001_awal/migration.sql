@@ -1,0 +1,17 @@
+CREATE TABLE `Pengguna` (
+  `id` INTEGER NOT NULL AUTO_INCREMENT,
+  `email` VARCHAR(191) NOT NULL,
+  `sandi` VARCHAR(191) NOT NULL,
+  UNIQUE INDEX `Pengguna_email_key`(`email`),
+  PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE `Catatan` (
+  `id` INTEGER NOT NULL AUTO_INCREMENT,
+  `judul` VARCHAR(191) NOT NULL,
+  `pemilikId` INTEGER NOT NULL,
+  PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+ALTER TABLE `Catatan` ADD CONSTRAINT `Catatan_pemilikId_fkey`
+  FOREIGN KEY (`pemilikId`) REFERENCES `Pengguna`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
